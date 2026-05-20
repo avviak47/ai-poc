@@ -1,1 +1,710 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+    <title>Avviak47 | Project Showcase</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff00ff;
+            --neon-purple: #b200ff;
+            --neon-green: #00ff88;
+            --dark-bg: #0a0a0f;
+            --card-bg: #12121a;
+            --text-primary: #ffffff;
+            --text-secondary: #8a8a9a;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255, 0, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(178, 0, 255, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.1) 2px,
+                rgba(0, 0, 0, 0.1) 4px
+            );
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.3;
+        }
+        
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+            letter-spacing: 4px;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px var(--neon-cyan)); }
+            to { filter: drop-shadow(0 0 30px var(--neon-pink)); }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-top: 15px;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+        
+        .admin-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 8px 16px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .admin-toggle:hover {
+            background: var(--neon-cyan);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+        
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--card-bg);
+            border: 1px solid var(--neon-cyan);
+            padding: 30px;
+            z-index: 200;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.3);
+        }
+        
+        .admin-panel.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        .admin-panel h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-cyan);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--dark-bg);
+            border: 1px solid #333;
+            color: var(--text-primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .btn-primary {
+            background: var(--neon-cyan);
+            border: none;
+            color: var(--dark-bg);
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 0 30px var(--neon-cyan);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--neon-pink);
+            color: var(--neon-pink);
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--neon-pink);
+            color: var(--dark-bg);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            color: var(--neon-pink);
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 150;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            transition: left 0.5s ease;
+        }
+        
+        .project-card:hover::before {
+            left: 0;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.2);
+        }
+        
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .project-card:hover::after {
+            opacity: 1;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .project-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 10px var(--neon-cyan); }
+            50% { box-shadow: 0 0 30px var(--neon-cyan); }
+        }
+        
+        .project-id {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            color: var(--neon-green);
+            padding: 4px 8px;
+            border: 1px solid var(--neon-green);
+        }
+        
+        .project-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--neon-cyan);
+        }
+        
+        .project-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .project-url {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--neon-pink);
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 8px 12px;
+            border: 1px solid var(--neon-pink);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .project-url:hover {
+            background: var(--neon-pink);
+            color: var(--dark-bg);
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: var(--neon-cyan);
+        }
+        
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: transparent;
+            border: 1px solid var(--neon-pink);
+            color: var(--neon-pink);
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: none;
+        }
+        
+        .admin-mode .delete-btn {
+            display: block;
+            opacity: 1;
+        }
+        
+        .delete-btn:hover {
+            background: var(--neon-pink);
+            color: var(--dark-bg);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .empty-state p {
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+        
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.3;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--neon-cyan);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                padding: 40px 15px;
+            }
+            
+            .admin-panel {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+        
+        .glitch {
+            animation: glitch 3s infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-2px, 2px); }
+            94% { transform: translate(2px, -2px); }
+            96% { transform: translate(-2px, -2px); }
+            98% { transform: translate(2px, 2px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="floating-particles" id="particles"></div>
+    
+    <button class="admin-toggle" onclick="toggleAdminMode()">[ ADMIN ]</button>
+    
+    <div class="overlay" id="overlay" onclick="closePanel()"></div>
+    
+    <div class="admin-panel" id="adminPanel">
+        <button class="close-btn" onclick="closePanel()">&times;</button>
+        <h2>// ADD PROJECT</h2>
+        <form id="projectForm" onsubmit="addProject(event)">
+            <div class="form-group">
+                <label>Project Title</label>
+                <input type="text" id="title" required placeholder="Enter project name">
+            </div>
+            <div class="form-group">
+                <label>Project URL</label>
+                <input type="url" id="url" required placeholder="https://github.com/...">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="description" required placeholder="Brief description of the project..."></textarea>
+            </div>
+            <div class="form-group">
+                <label>Tags (comma-separated)</label>
+                <input type="text" id="tags" placeholder="AI, Python, Security...">
+            </div>
+            <button type="submit" class="btn btn-primary">Add Project</button>
+            <button type="button" class="btn btn-secondary" onclick="clearAllProjects()">Clear All Projects</button>
+        </form>
+    </div>
+    
+    <header>
+        <h1 class="glitch">AVVIAK47</h1>
+        <p class="subtitle">Project Showcase</p>
+    </header>
+    
+    <div class="container">
+        <div class="projects-grid" id="projectsGrid">
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 Avviak47 | <a href="https://github.com/avviak47" target="_blank">GitHub</a></p>
+    </footer>
+    
+    <script>
+        const STORAGE_KEY = 'avviak_projects';
+        
+        const defaultProjects = [
+            {
+                id: generateId(),
+                title: 'AI Security Monitor',
+                url: 'https://github.com/avviak47/ai-poc/tree/main/ai-security-monitor',
+                description: 'Real-time AI-powered security monitoring system with threat detection capabilities.',
+                tags: ['AI', 'Security', 'Python']
+            },
+            {
+                id: generateId(),
+                title: 'Outlook Automation',
+                url: 'https://github.com/avviak47/ai-poc/tree/main/OutlookAutomation',
+                description: 'Automation toolkit for Microsoft Outlook using Graph API integration.',
+                tags: ['Automation', 'Outlook', 'API']
+            }
+        ];
+        
+        function generateId() {
+            return 'proj_' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        function sanitizeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+        
+        function getProjects() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try {
+                    return JSON.parse(stored);
+                } catch (e) {
+                    return defaultProjects;
+                }
+            }
+            return defaultProjects;
+        }
+        
+        function saveProjects(projects) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+        }
+        
+        function renderProjects() {
+            const grid = document.getElementById('projectsGrid');
+            const projects = getProjects();
+            
+            if (projects.length === 0) {
+                grid.innerHTML = '
+                    <div class="empty-state">
+                        <h3>// NO PROJECTS YET</h3>
+                        <p>Click [ ADMIN ] to add your first project</p>
+                    </div>
+                ';
+                return;
+            }
+            
+            grid.innerHTML = projects.map((project, index) => `
+                <div class="project-card" data-id="${sanitizeHTML(project.id)}">
+                    <button class="delete-btn" onclick="deleteProject('${project.id}')" title="Delete Project">&times;</button>
+                    <div class="card-header">
+                        <div class="project-icon">⬡</div>
+                        <span class="project-id">#${String(index + 1).padStart(3, '0')}</span>
+                    </div>
+                    <h3 class="project-title">${sanitizeHTML(project.title)}</h3>
+                    <p class="project-description">${sanitizeHTML(project.description)}</p>
+                    <a href="${sanitizeHTML(project.url)}" class="project-url" target="_blank" rel="noopener">
+                        VISIT PROJECT
+                    </a>
+                    <div class="project-tags">
+                        ${(project.tags || []).map(tag => `<span class="tag">${sanitizeHTML(tag.trim())}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function toggleAdminMode() {
+            document.body.classList.toggle('admin-mode');
+            document.getElementById('adminPanel').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+        
+        function closePanel() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+            document.body.classList.remove('admin-mode');
+        }
+        
+        function addProject(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('title').value.trim();
+            const url = document.getElementById('url').value.trim();
+            const description = document.getElementById('description').value.trim();
+            const tagsInput = document.getElementById('tags').value.trim();
+            
+            const tags = tagsInput ? tagsInput.split(',').map(t => t.trim()).filter(t => t) : [];
+            
+            const project = {
+                id: generateId(),
+                title,
+                url,
+                description,
+                tags
+            };
+            
+            const projects = getProjects();
+            projects.unshift(project);
+            saveProjects(projects);
+            
+            document.getElementById('projectForm').reset();
+            renderProjects();
+            closePanel();
+        }
+        
+        function deleteProject(id) {
+            const projects = getProjects().filter(p => p.id !== id);
+            saveProjects(projects);
+            renderProjects();
+        }
+        
+        function clearAllProjects() {
+            if (confirm('Are you sure you want to delete all projects? This cannot be undone.')) {
+                saveProjects([]);
+                renderProjects();
+                closePanel();
+            }
+        }
+        
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                
+                const colors = ['var(--neon-cyan)', 'var(--neon-pink)', 'var(--neon-purple)'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                container.appendChild(particle);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            renderProjects();
+        });
+    </script>
+</body>
+</html>
